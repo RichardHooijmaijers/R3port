@@ -51,6 +51,20 @@ test_that("ltx_plot function works as expected", {
 
 })
 
+test_that("ltx_plot omits shorttitle brackets when shorttitle is NULL", {
+  data(Theoph)
+  pl1  <- ggplot(Theoph, aes(Time, conc, group = Subject)) + geom_line()
+  pl2  <- pl1 + facet_wrap(~Subject)
+  tmfn <- tempfile(fileext = ".tex")
+
+  ltx_plot(list(pl1, pl2), out = tmfn, title = "Test Title", compile = FALSE)
+
+  tf <- readLines(tmfn)
+  expect_true(any(grepl("\\\\caption\\{Test Title\\}", tf)))
+  expect_false(any(grepl("\\\\caption\\[\\]\\{Test Title\\}", tf)))
+  expect_true(any(grepl("\\\\ContinuedFloat \\\\caption\\[\\]\\{Test Title, cont'd\\}", tf)))
+})
+
 
 test_that("ltx_list function works as expected", {
   data(Theoph)

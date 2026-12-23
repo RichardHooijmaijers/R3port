@@ -102,8 +102,9 @@ ltx_plot <- function(plot,out,title="plot", titlepr=NULL,footnote="",plotnote=""
     if(hyper & missing(titlepr) & i==1)  plt <- c(plt,paste0("\\hypertarget{",title,"}{} \\bookmark[dest=",title,",level=0]{",title,"}"))
     subdef  <- ifelse(is.null(titlesub),"",paste0("\\footnotesize{",titlesub,"}"))
     if (i == 1) {
-      labdef <- ifelse(is.null(label), "", paste0("\\label{",label, "}"))
-      capt   <- paste0("\\caption[", shorttitle, "]{", title, "} ", subdef ," ",labdef)
+      labdef   <- ifelse(is.null(label), "", paste0("\\label{",label, "}"))
+      shortdef <- ifelse(is.null(shorttitle), "", paste0("[", shorttitle, "]"))
+      capt     <- paste0("\\caption", shortdef, "{", title, "} ", subdef ," ",labdef)
     }
     else {
        capt <- paste0("\\captionsetup{list=no} \\ContinuedFloat \\caption[]{", title, ", cont'd}", subdef)
